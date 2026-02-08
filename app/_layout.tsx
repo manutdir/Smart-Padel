@@ -8,6 +8,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { TodoProvider } from '@/context/TodoContext';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -79,7 +80,9 @@ function RootLayoutNav() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AuthProvider>
-        <ProtectedRoutes />
+        <TodoProvider>
+          <ProtectedRoutes />
+        </TodoProvider>
       </AuthProvider>
     </ThemeProvider>
   );
